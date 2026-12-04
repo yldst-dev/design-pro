@@ -20,14 +20,14 @@
 ### 1. 에이전트에 바로 설치 요청
 
 ```text
-https://github.com/<your-username>/design-pro 저장소를 design-pro 스킬로 설치해 줘.
+https://github.com/yldst-dev/design-pro 저장소를 design-pro 스킬로 설치해 줘.
 함께 연계되는 kill-ai-slop 스킬이 없다면 https://github.com/yetone/kill-ai-slop 의 skill 폴더도 kill-ai-slop으로 설치해 줘.
 ```
 
 ### 2. 수동 설치
 
 ```bash
-git clone https://github.com/<your-username>/design-pro
+git clone https://github.com/yldst-dev/design-pro
 git clone https://github.com/yetone/kill-ai-slop
 
 # Antigravity 글로벌 스킬 경로 예시
