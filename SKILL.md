@@ -26,7 +26,7 @@ A unified **Build -> Gate** frontend skill that merges tactile visual-first bran
 
 `design-pro` separates **prompt-time creation** from **post-build mechanical verification** so context stays lean and rules never conflict:
 
-- **Base Dependency (Build Mode):** `gemini-frontend-design` (`~/.gemini/config/skills/gemini-frontend-design/SKILL.md`). Always read and activate it first before designing or coding a new interface, inheriting its single aesthetic direction lock, typographic restraint, Korean `word-break: keep-all`, GPU-friendly motion hygiene, and live desktop/mobile visual critique without duplicating those rules here.
+- **Base Dependency (Build Mode):** `gemini-frontend-design` (`https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design`, installed at `~/.gemini/config/skills/gemini-frontend-design/SKILL.md`). Always read and activate it first before designing or coding a new interface, inheriting its single aesthetic direction lock, typographic restraint, Korean `word-break: keep-all`, GPU-friendly motion hygiene, and live desktop/mobile visual critique without duplicating those rules here.
 - **Exclusive Build Lock:** During **Build Mode**, load **only** `gemini-frontend-design` and `design-pro`. Do **not** load `ui-ux-pro-max`, `kill-ai-slop/SKILL.md`, `anti-ui-slop`, or any other third-party UI/UX skill into prompt context.
 - **Companion CLI Scanner (Gate & Audit Mode):** `kill-ai-slop` (`https://github.com/yetone/kill-ai-slop`). Never mix its prompt into Build Mode; instead, run [scripts/audit.mjs](./scripts/audit.mjs) **after** building or during **Audit Mode**, which executes all 14 strict rules and automatically chains `kill-ai-slop/scripts/scan.mjs` as a CLI verification step.
 

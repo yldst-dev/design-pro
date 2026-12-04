@@ -14,8 +14,10 @@
 
 ## 의존성 구조
 
-1. **제작 기반 스킬 (`gemini-frontend-design`):** 신규 UI 제작 시 먼저 로드해 기본 타이포그래피 위계, GPU 친화적 모션, 데스크톱·모바일 시각 자기 검수를 상속받습니다.
-2. **검문 연계 스캐너 (`kill-ai-slop`):** `https://github.com/yetone/kill-ai-slop` — 제작 중 프롬프트에는 섞지 않고, `scripts/audit.mjs` 실행 시 표준 스킬 경로(`~/.gemini/config/skills/kill-ai-slop`, `~/.claude/skills/kill-ai-slop`, `~/.agents/skills/kill-ai-slop`, `../kill-ai-slop`)에서 자동 탐색해 CLI로 함께 점검합니다.
+`design-pro`는 아래 두 스킬과 함께 설치해 사용합니다.
+
+1. **제작 기반 스킬 (`gemini-frontend-design`, 필수):** `https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design` — 신규 UI 제작(Build Mode) 시 가장 먼저 로드해 기본 타이포그래피 위계, GPU 친화적 모션, 데스크톱·모바일 시각 자기 검수를 상속받습니다.
+2. **검문 연계 스캐너 (`kill-ai-slop`, 권장):** `https://github.com/yetone/kill-ai-slop` — 제작 중 프롬프트에는 섞지 않고, `scripts/audit.mjs` 실행 시 표준 스킬 경로(`~/.gemini/config/skills/kill-ai-slop`, `~/.claude/skills/kill-ai-slop`, `~/.agents/skills/kill-ai-slop`, `../kill-ai-slop`)에서 자동 탐색해 CLI로 함께 점검합니다.
 
 ## 설치 방법
 
@@ -23,22 +25,29 @@
 
 ```text
 https://github.com/yldst-dev/design-pro 저장소를 design-pro 스킬로 설치해 줘.
-함께 연계되는 kill-ai-slop 스킬이 없다면 https://github.com/yetone/kill-ai-slop 의 skill 폴더도 kill-ai-slop으로 설치해 줘.
+함께 사용하는 의존 스킬이 없다면 아래 두 스킬도 같이 설치해 줘.
+1) https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design (이름: gemini-frontend-design)
+2) https://github.com/yetone/kill-ai-slop/tree/main/skill (이름: kill-ai-slop)
 ```
 
 ### 2. 수동 설치
 
+`gemini-frontend-design`은 `npx skills add google-gemini/demolab --skill gemini-frontend-design`으로도 설치할 수 있으며, 세 스킬을 한 번에 수동 배치하려면 아래 명령을 실행합니다.
+
 ```bash
 git clone https://github.com/yldst-dev/design-pro
+git clone https://github.com/google-gemini/demolab
 git clone https://github.com/yetone/kill-ai-slop
 
 # Antigravity 글로벌 스킬 경로 예시
 cp -r design-pro ~/.gemini/config/skills/design-pro
+cp -r demolab/skills/gemini-frontend-design ~/.gemini/config/skills/gemini-frontend-design
 cp -r kill-ai-slop/skill ~/.gemini/config/skills/kill-ai-slop
 
 # 프로젝트 단위 스킬 경로 예시
 mkdir -p .agents/skills
 cp -r design-pro .agents/skills/design-pro
+cp -r demolab/skills/gemini-frontend-design .agents/skills/gemini-frontend-design
 cp -r kill-ai-slop/skill .agents/skills/kill-ai-slop
 ```
 
