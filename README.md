@@ -1,5 +1,7 @@
 # design-pro
 
+![design-pro cover](./assets/cover.png)
+
 **Build -> Gate** 구조로 설계된 통합 프론트엔드 디자인·검수 Agent Skill입니다.
 
 `gemini-frontend-design`을 제작 단계의 기반 스킬(Base Dependency)로 상속받아 하이엔드 비주얼·모션 쇼케이스를 처음부터 깔끔하게 구현하고, 완료 직후 14개 엄격 규칙과 `kill-ai-slop` CLI를 자동 실행하는 결정적 검문(Gate)으로 품질을 마감합니다.
@@ -98,6 +100,7 @@ node scripts/audit.mjs --self-test
 | `references/craft-rules.md` | 14개 규칙 상세 기준, 수동 구조 점검표, 쉬운 한국어 치환표 |
 | `references/studio-art-direction.md` | Gemini Nano Banana 3D 촉각적 스튜디오 에셋 생성 공식 (제작 모드 전용) |
 | `scripts/audit.mjs` | 의존성 없는 14개 규칙 스캐너 및 `kill-ai-slop` CLI 연계 스크립트 |
+| `assets/cover.png` | `design-pro` 기준으로 제작한 16:9 저장소 소개 표지 이미지 |
 | `LICENSE` | MIT 라이선스 |
 
 ## 라이선스
