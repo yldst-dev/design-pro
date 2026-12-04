@@ -107,7 +107,7 @@ const RULES = [
   },
   {
     id: "no-default-ai-font",
-    label: "Default AI template font import",
+    label: "Default template font import",
     fix: "Use a single deliberate Korean-native sans typeface such as Pretendard Variable",
     regex:
       /\b(?:Geist|Space_Grotesk|Inter)\s*\(|import\s*\{[^}]*\b(?:Geist|Space_Grotesk|Inter)\b[^}]*\}\s*from\s*["']next\/font|--font-(?:geist|inter|space-grotesk)\b/g,
@@ -374,8 +374,8 @@ function main() {
     }
   }
 
-  console.log("=== strict-deslop ===");
-  console.log(`strict-deslop — scanned ${fileCount} files under ${resolvedRoot}`);
+  console.log("=== design-pro ===");
+  console.log(`design-pro — scanned ${fileCount} files under ${resolvedRoot}`);
   if (findings.length === 0) {
     console.log("PASS: 0 strict violations detected.");
     process.exit(0);

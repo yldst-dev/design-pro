@@ -1,78 +1,79 @@
 ---
-name: strict-deslop
+name: design-pro
 description: >-
-  Opinionated companion skill to kill-ai-slop that audits and removes generic AI UI slop
-  plus strict personal craft violations: zero monospace fonts, zero tracking-styled spans
-  or JSX tracking-* utilities, 100% shadowless surfaces, tight proportional numerals
-  instead of loose tabular-nums or spaced ratios, plump tactile segmented tabs and pill
-  buttons, zero interpunct or middot separators (·, •, ・), and plain everyday Korean copy
-  free of stiff jargon or translationese. Depends on kill-ai-slop. Use when auditing,
-  verifying, or cleaning a web interface against strict shadowless, zero-mono,
-  zero-middot, plain-Korean standards.
+  Unified Build-and-Gate frontend design skill extending gemini-frontend-design with
+  strict personal craft standards and a deterministic post-build audit scanner (chaining
+  kill-ai-slop CLI). Supports two modes: (1) Build Mode for visual- and motion-first brand
+  showcases using Antigravity Gemini Nano Banana 3D tactile studio assets, 30% text cap,
+  plump soft-rounded interactive controls, 100% shadowless flat matte surfaces, zero
+  monospace fonts, zero tracking utilities, tight proportional numerals, zero middot
+  separators, and plain everyday Korean copy; (2) Audit Mode to inspect and clean existing
+  web UIs against all 14 automated rules plus kill-ai-slop. Use when designing, building,
+  redesigning, or auditing high-craft web interfaces.
 metadata:
-  version: "1.1.0"
+  version: "2.0.0"
   license: MIT
-  dependencies:
-    - kill-ai-slop
+  base_dependency: gemini-frontend-design
+  companion_scanner: kill-ai-slop
+  exclusive_build_lock: true
 ---
 
-# Strict De-Slop
+# Design Pro
 
-Opinionated companion skill built on top of **`kill-ai-slop`**. It combines the 35-tell base audit from `kill-ai-slop` with strict visual, typographic, and plain-Korean copy rules.
+A unified **Build -> Gate** frontend skill that merges tactile visual-first brand showcase creation with strict anti-slop craft enforcement, so interfaces ship clean on the first pass instead of requiring post-hoc rework.
 
-## Required Dependency
+## 0. Dependency Architecture & Two-Mode Isolation
 
-This skill depends on **`kill-ai-slop`** (`https://github.com/yetone/kill-ai-slop`).
+`design-pro` separates **prompt-time creation** from **post-build mechanical verification** so context stays lean and rules never conflict:
 
-- Load and apply `kill-ai-slop` (`SKILL.md`, `references/taxonomy.md`, `references/fixes.md`) alongside this skill whenever running a full audit.
-- The bundled scanner [scripts/audit.mjs](./scripts/audit.mjs) automatically locates and executes `kill-ai-slop/scripts/scan.mjs` from standard Agent Skills directories (`~/.gemini/config/skills/kill-ai-slop`, `~/.claude/skills/kill-ai-slop`, `~/.agents/skills/kill-ai-slop`, or sibling `../kill-ai-slop`) before running the 14 strict checks below.
+- **Base Dependency (Build Mode):** `gemini-frontend-design` (`~/.gemini/config/skills/gemini-frontend-design/SKILL.md`). Always read and activate it first before designing or coding a new interface, inheriting its single aesthetic direction lock, typographic restraint, Korean `word-break: keep-all`, GPU-friendly motion hygiene, and live desktop/mobile visual critique without duplicating those rules here.
+- **Exclusive Build Lock:** During **Build Mode**, load **only** `gemini-frontend-design` and `design-pro`. Do **not** load `ui-ux-pro-max`, `kill-ai-slop/SKILL.md`, `anti-ui-slop`, or any other third-party UI/UX skill into prompt context.
+- **Companion CLI Scanner (Gate & Audit Mode):** `kill-ai-slop` (`https://github.com/yetone/kill-ai-slop`). Never mix its prompt into Build Mode; instead, run [scripts/audit.mjs](./scripts/audit.mjs) **after** building or during **Audit Mode**, which executes all 14 strict rules and automatically chains `kill-ai-slop/scripts/scan.mjs` as a CLI verification step.
 
-## Strict Craft Standards
+## 1. Conflict Precedence (`design-pro` Always Wins)
 
-1. **Zero Monospace Fonts (`no-mono-font`):** Never load or apply monospace fonts (`font-mono`, `JetBrains_Mono`, `Geist_Mono`, `Fira_Code`, `IBM_Plex_Mono`, `--font-mono`, `monospace`) outside genuine code editors or terminal blocks.
-2. **Zero Tracking Spans & Zero JSX `tracking-*` (`no-tracking-span`, `no-tracking-class`):** Never put `tracking-*` classes on `<span>` elements, and avoid `tracking-*` utilities across JSX labels, kickers, badges, and text. Keep optical kerning cleanly in global CSS (`h1, h2, h3` and `.metric-figure`).
-3. **100% Shadowless Design (`shadowless`):** Zero `shadow`, `shadow-*`, `drop-shadow*`, or `box-shadow` anywhere, including dialogs, dropdowns, floating headers, and active tabs. Separate layers with surface tone contrast (`#F7F8FA` / `#FFFFFF` / `#EEF0F4`), hairline `1px` borders, and matte backdrop dimming.
-4. **Tight Proportional Numerals (`no-loose-tabular-nums`, `no-spaced-ratio`):** Never apply `tabular-nums` to display metrics, card numbers, ratios, counters, or IDs outside multi-row data tables (`tabular-nums` forces monospace-wide spacing on `1`, `.`, `%`). Use `proportional-nums` (`"pnum" on, "kern" on`) with tight optical spacing (`-0.03em` to `-0.035em`) via CSS, and write compact ratios without spaces around slashes (`1/4`, not `1 / 4`).
-5. **Zero Interpunct / Middot Separators (`no-interpunct-separator`):** Never glue two labels together with middot or bullet characters (`·`, `•`, `・`, `∙`, `‧`), such as `사막 지역 · 특수 운송` or `ABYDOS · 특수물류`. Express metadata as a natural plain phrase (`사막 지역 특수 운송`) or separate elements with layout spacing (`gap-2`) and typographic weight/color contrast.
-6. **Plump Tactile Pill & Segmented Tab Buttons (`no-skinny-tabs`):** Never ship wafer-thin segmented tab triggers (`group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, or tight `py-1` pills). Give segmented tab triggers and pill toggles generous vertical body (`min-h-11` to `min-h-12`, `py-2.5` to `py-3`, `px-6` to `px-7`).
-7. **Plain Everyday Korean Copy (`plain-korean-jargon`):** Replace stiff Sino-Korean jargon, military or bureaucratic phrasing, literal English translationese, and unnecessary foreign UI labels with plain everyday Korean a first-time visitor understands in one read.
-8. **Core Anti-Slop Structure (`no-glassmorphism`, `no-pulsing-dot`, `no-kicker-ordinal`, `no-springy-hover`, `no-default-ai-font`):** Start sections directly with `<h1>` or `<h2>` (zero eyebrow kickers and zero decorative `01/02` ordinals). Remove `backdrop-blur`, `animate-pulse` dots, decorative `rounded-full` pills on non-interactive text, cards nested inside cards, unnested concentric corners, fabricated stat rows, `hover:-translate-y-*` lifts, `transition-all`, and default AI fonts (`Geist`, `Inter`, `Space Grotesk`).
+Whenever a default preference in `gemini-frontend-design` or a raw regex hit from `kill-ai-slop` conflicts with this skill, follow this exact precedence:
 
-Full rule definitions and replacement tables live in [references/rules.md](./references/rules.md).
+| Area | Upstream Default | `design-pro` Override (Wins) |
+| --- | --- | --- |
+| Surfaces & depth | Allows subtle shadows, gradients, or frosted blur | **100% shadowless flat matte surfaces** (`0` shadows, `0` `backdrop-blur`, `0` purple/cyan gradients, `0` neon glow); separate layers with tone contrast (`#F7F8FA` / `#FFFFFF` / `#EEF0F4`), hairline `1px` borders, and solid backdrop dimming |
+| Rounded geometry & `slop 19` | `gemini-frontend-design` allows sharp grids; `kill-ai-slop` flags all `rounded-full` | Zero `0px` sharp corners; reserve plump **`rounded-full`** (`>= 44px` tall) strictly for **interactive controls** (buttons, segmented tabs, toggles, floating nav bar), and use concentric `rounded-xl` to `rounded-[32px]` for inputs, cards, modals, and visual stages; ban `rounded-full` pills on non-interactive text metadata |
+| Numerals | `gemini-frontend-design` recommends `tabular-nums` | Use **tight proportional numerals** (`proportional-nums`, `"pnum" on, "kern" on`, `.metric-figure { letter-spacing: -0.035em; }`) and compact slash ratios (`1/4`) everywhere outside multi-row financial data tables |
+| Typography & tracking | Allows monospace accents or `tracking-*` utilities | **Zero monospace fonts** outside code blocks; **zero `tracking-*` on `<span>` or JSX** (keep optical kerning cleanly in global CSS `h1, h2, h3` and `.metric-figure` only); prefer single deliberate Korean sans (`Pretendard Variable`) over default `Geist` / `Inter` |
+| Imagery & icons | Allows inline SVG fallbacks or stock photography | In Build Mode, generate cohesive **Antigravity Gemini Nano Banana** 3D tactile studio renders saved locally (`public/images/`); zero external stock URLs, zero hand-coded SVG illustrations, only minimal `16px-20px` system UI icons (`lucide-react`) |
+| Copy & density | Flexible editorial prose and punctuation | **<= 30% text density** in showcase builds (2-line max headlines, 1-2 short sentences, secondary detail in modals), **zero middot separators** (`·`, `•`, `・`), **zero eyebrow kickers or `01~05` ordinals**, and **plain everyday Korean** free of stiff jargon or translationese |
 
-## Workflow
+## 2. Mode A — Build Mode (New UI, Brand Showcase, Redesign)
 
-### 1. Run Combined Automated Scan
+Use when building a new page, landing site, or visual showcase from scratch:
 
-Run the bundled scanner, which chains `kill-ai-slop` (when installed) and all 14 strict rules:
+1. **Step 0 — Base Load & Lock:** Read `~/.gemini/config/skills/gemini-frontend-design/SKILL.md` first and enforce the Exclusive Build Lock.
+2. **Step 1 — Generate 3D Studio Assets First:** Read [references/studio-art-direction.md](./references/studio-art-direction.md). Generate the complete set of text-free, watermark-free, neon-free tactile 3D studio assets via Antigravity's built-in Gemini Nano Banana (`image-generator`) tool, inspect every generated image directly, and save locally under `public/images/<brand>/`.
+3. **Step 2 — Build with Zero-Slop Craft from Line 1:** Follow [references/craft-rules.md](./references/craft-rules.md) while implementing:
+   - Single flat matte palette + **one surgical accent color**; zero shadows, zero blur, zero pulsing dots, zero UI emojis.
+   - `<= 30%` text density per viewport; `>= 70%` 3D visual, generous negative space, and `framer-motion` choreography (`useScroll`/`useTransform` parallax, `layoutId` sliding pills, `AnimatePresence` morphing, detail `<Dialog>` progressive disclosure under `<MotionConfig reducedMotion="user">`).
+   - Plump segmented tab triggers (`min-h-12 px-6 py-3` without `h-8` / `h-[calc(100%-1px)]` locks), tight proportional numerals, zero `font-mono`, zero JSX `tracking-*`, zero middot (`·`) separators, zero nested cards, and natural everyday Korean copy.
+4. **Step 3 — Mandatory Post-Build Gate & Visual Critique:**
+   - Run `node ~/.gemini/config/skills/design-pro/scripts/audit.mjs <src-dir>` and resolve every strict violation (`exit 0`) plus any confirmed companion `kill-ai-slop` issue.
+   - Run project typecheck, lint, and production build.
+   - Inspect live desktop (`1440x900`) and mobile (`390x844`) rendered screenshots to verify 2-line headlines, plump tab height (`>= 44px`), tight numerals, zero horizontal overflow, and clean interactions.
 
-```bash
-node ~/.gemini/config/skills/strict-deslop/scripts/audit.mjs <src-dir>
-```
+## 3. Mode B — Audit & Clean Mode (Existing Web App)
 
-Useful flags:
+Use when asked to verify, audit, or de-slop an existing frontend codebase:
 
-- `--json` — print machine-readable JSON output
-- `--kill-ai-slop=<path>` — point explicitly to `kill-ai-slop/scripts/scan.mjs`
-- `--skip-companion` — run only the 14 strict rules without invoking `kill-ai-slop`
-- `--self-test` — verify all 14 automated rules against built-in fixtures
+1. **Scan:** Run `node ~/.gemini/config/skills/design-pro/scripts/audit.mjs <src-dir>` (runs all 14 strict rules and automatically invokes companion `kill-ai-slop` CLI when installed).
+   - Flags: `--json`, `--kill-ai-slop=<path>`, `--skip-companion`, `--self-test`.
+2. **Manual Triage:** Open flagged files and consult [references/craft-rules.md](./references/craft-rules.md) to verify non-regex checks (non-interactive pill spam, nested cards, concentric radii, tab button proportions, numeric tightness, and plain-Korean readability).
+3. **Report or Fix:**
+   - For audit-only requests, output grouped `file:line` findings, clear reasons, and proposed fixes before modifying code.
+   - For fix requests, clean shared tokens and UI primitives (`globals.css`, `layout.tsx`, `tabs.tsx`, `dialog.tsx`, `select.tsx`) first, then page components and copy data.
+4. **Verify:** Re-run `audit.mjs <src-dir>` (confirm `PASS: 0 strict violations detected.`), run typecheck/lint/build, and verify visually when a browser tool is available.
 
-### 2. Perform Manual Structural & Copy Triage
+## 4. Definition of Done Gate
 
-Open every flagged file and verify items static scanning cannot judge alone:
-
-- **Companion triage (`kill-ai-slop`):** Separate real slop from intentional choices (for example, genuine interactive `rounded-full` buttons vs decorative pill spam).
-- **Tab & pill proportions:** Confirm segmented tab buttons and toggle pills render plump (`>= 44px` tall on desktop) inside their outer capsule track.
-- **Numeric tightness:** Inspect rendered metrics (`0.01%`, `100%`, `142%`, `1/4`) to confirm digits sit tightly without monospace-like gaps.
-- **Middot-free metadata:** Confirm category labels, card headers, and footers read naturally without `·` or `•` connectors.
-- **Plain-Korean read-through:** Read every headline, label, modal, and error message aloud; simplify any phrase an outsider has to re-read.
-
-### 3. Report Before Editing (Audit Requests)
-
-When asked to inspect or verify, group confirmed `file:line` hits by rule, state why each fails, propose the clean fix, and wait for approval before modifying files. When explicitly asked to fix everything, proceed directly to Step 4.
-
-### 4. Remediate & Re-Verify
-
-1. Fix shared tokens and UI primitives (`globals.css`, `layout.tsx`, `tabs.tsx`, `dialog.tsx`, `select.tsx`) first, then page sections and copy data.
-2. Re-run `node ~/.gemini/config/skills/strict-deslop/scripts/audit.mjs <src-dir>` and confirm `PASS: 0 strict violations detected.` (exit code `0`) and zero confirmed `kill-ai-slop` issues.
-3. Run the project's typecheck, lint, and production build, and inspect rendered desktop and mobile screenshots when a browser tool is available.
+- [ ] **Automated Gate Passed:** `audit.mjs` exits `0` (`0` strict violations across all 14 rules) and all real `kill-ai-slop` tells are resolved.
+- [ ] **100% Shadowless & Matte:** Zero `shadow*`, zero `backdrop-blur`, zero gradients/neon/pulse dots/UI emojis.
+- [ ] **Zero Mono & Zero JSX Tracking:** Zero monospace fonts outside code blocks, zero `tracking-*` utilities in JSX, tight proportional numerals outside tables.
+- [ ] **Tactile & Plain Korean:** Plump `>= 44px` interactive pills/tabs, zero middot (`·`) separators, zero nested cards, and everyday Korean copy understandable in one read.
+- [ ] **Build & Visual Verification:** Typecheck, lint, production build, and desktop/mobile live visual inspection pass with zero console errors or horizontal overflow.
