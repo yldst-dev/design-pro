@@ -11,7 +11,7 @@ description: >-
   web UIs against all 14 automated rules plus kill-ai-slop. Use when designing, building,
   redesigning, or auditing high-craft web interfaces.
 metadata:
-  version: "2.0.0"
+  version: "0.1.0"
   license: MIT
   base_dependency: gemini-frontend-design
   companion_scanner: kill-ai-slop
@@ -21,6 +21,8 @@ metadata:
 # Design Pro
 
 A unified **Build -> Gate** frontend skill that merges tactile visual-first brand showcase creation with strict anti-slop craft enforcement, so interfaces ship clean on the first pass instead of requiring post-hoc rework.
+
+> **Model Compatibility Notice:** This skill was tested and verified on the **Gemini 4 series**. Output quality and rule adherence on other models have not been verified and may produce unpredictable results.
 
 ## 0. Dependency Architecture & Two-Mode Isolation
 
